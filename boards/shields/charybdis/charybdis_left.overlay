@@ -1,7 +1,13 @@
+#include <input/processors.dtsi>
 #include "charybdis.dtsi"
 #include "pmw3610.dtsi"
 
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
+
+    scroller {
+        layers = <4>;
+        input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_scaler 1 32>;
+    };
 };

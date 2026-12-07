@@ -1,4 +1,5 @@
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <input/processors.dtsi>
 #include "charybdis_dongled-layout.dtsi"
 
 / {
@@ -28,5 +29,10 @@
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball_split>;
+
+        scroller {
+            layers = <4>;
+            input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_scaler 1 32>;
+        };
     };
 };
