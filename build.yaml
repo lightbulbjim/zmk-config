@@ -14,6 +14,7 @@ include:
       shield: charybdis_dongled_right
     - board: seeeduino_xiao_ble
       shield: charybdis_dongled_dongle prospector_adapter
+      snippet: studio-rpc-usb-uart
 
     # Reset
     - board: nice_nano_v2
