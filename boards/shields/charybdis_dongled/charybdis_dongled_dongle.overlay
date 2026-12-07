@@ -27,6 +27,14 @@
         };
     };
 
+    zip_scroll_scaler_smooth: zip_scroll_scaler_smooth {
+        compatible = "zmk,input-processor-scaler";
+        #input-processor-cells = <2>;
+        type = <INPUT_EV_REL>;
+        codes = <INPUT_REL_WHEEL INPUT_REL_HWHEEL>;
+        track-remainders;
+    };
+
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball_split>;
@@ -36,7 +44,7 @@
             input-processors = <
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT
-                &zip_scroll_scaler 1 32
+                &zip_scroll_scaler_smooth 1 16
             >;
         };
     };
